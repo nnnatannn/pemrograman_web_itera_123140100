@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paw-library-api"
+version = "1.0.0"
+description = "REST API katalog perpustakaan untuk Praktikum PAW Pertemuan 7"
+requires-python = ">=3.9"
+dependencies = [
+    "pyramid>=2,<3",
+    "waitress>=3,<4",
+    "pyramid_tm>=2,<3",
+    "zope.sqlalchemy>=3,<5",
+    "SQLAlchemy>=2,<3",
+    "psycopg2-binary>=2.9.10,<3",
+    "alembic>=1.13,<2",
+    "marshmallow>=3.19,<4",
+    "python-dotenv>=1,<2",
+]
+
+[project.optional-dependencies]
+testing = ["pytest>=7.4,<10", "WebTest>=3,<4"]
+
+[project.entry-points."paste.app_factory"]
+main = "library_api:main"
+
+[tool.setuptools.packages.find]
+include = ["library_api*"]
+
+[tool.setuptools.package-data]
+library_api = ["alembic/script.py.mako"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
